@@ -30,7 +30,7 @@
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body {
-  width: 100%; height: 100%; overflow: hidden;
+  width: 100%; max-width: 100vw; height: 100%; overflow: hidden;
   background: var(--bg);
   color: var(--ink);
   font-family: var(--font-sans);
@@ -895,33 +895,40 @@ table.budget-tbl tr.total-row td {
 
   /* Slide Stage & Smooth Vertical Scroll per Slide */
   .slide {
+    width: 100vw; max-width: 100vw;
     padding: calc(56px + env(safe-area-inset-top)) 14px calc(70px + env(safe-area-inset-bottom));
     align-items: flex-start;
+    overflow-x: hidden;
+  }
+  .slide:not(.active) {
+    visibility: hidden;
   }
   .slide-inner {
+    width: 100%; max-width: 100%;
     height: 100%; overflow-y: auto; overflow-x: hidden;
     -webkit-overflow-scrolling: touch;
     justify-content: flex-start;
-    padding: 4px 2px 18px;
+    padding: 4px 0 18px;
   }
+  .slide-inner *, .cover-wrap > *, .cover-kpi-grid > * { min-width: 0; }
 
   /* Mobile Typography */
   .kicker { font-size: 13px; letter-spacing: 1px; margin-bottom: 6px; }
-  .slide-title { font-size: 26px; margin-bottom: 14px; line-height: 1.25; }
-  .card { padding: 16px 16px; border-radius: 18px; }
+  .slide-title { font-size: 25px; margin-bottom: 14px; line-height: 1.25; }
+  .card { padding: 15px 14px; border-radius: 18px; max-width: 100%; }
   .pill { font-size: 13px; padding: 4px 10px; }
 
   /* Slide 1: Cover */
-  .cover-wrap { gap: 20px; }
-  .cover-badge { font-size: 14px; padding: 7px 14px; margin-bottom: 14px; }
-  .cover-title { font-size: 36px; margin-bottom: 12px; }
-  .cover-school { font-size: 22px; margin-bottom: 16px; letter-spacing: 1px; }
-  .cover-meta { gap: 10px; margin-bottom: 8px; }
-  .meta-chip { font-size: 15px; padding: 8px 14px; border-radius: 12px; }
-  .cover-kpi-grid { gap: 12px; }
-  .cover-kpi { padding: 16px 12px; border-radius: 18px; }
-  .cover-kpi .big { font-size: 32px; }
-  .cover-kpi .lbl { font-size: 14px; }
+  .cover-wrap { gap: 18px; width: 100%; }
+  .cover-badge { font-size: 13px; padding: 6px 12px; margin-bottom: 12px; max-width: 100%; }
+  .cover-title { font-size: 34px; margin-bottom: 10px; }
+  .cover-school { font-size: 21px; margin-bottom: 14px; letter-spacing: 0.5px; }
+  .cover-meta { gap: 8px; margin-bottom: 4px; }
+  .meta-chip { font-size: 14px; padding: 8px 12px; border-radius: 12px; }
+  .cover-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; width: 100%; }
+  .cover-kpi { padding: 14px 8px; border-radius: 16px; }
+  .cover-kpi .big { font-size: 27px; }
+  .cover-kpi .lbl { font-size: 13px; }
 
   /* Slide 2: Outline */
   .outline-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
