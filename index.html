@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>國立內埔農工｜前導學校 115 學年度第 1 季執行報告（淺色版）</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -144,7 +144,7 @@ html, body {
 
 /* Deck & Slide Stage */
 #deck {
-  position: relative; width: 100vw; height: 100vh; z-index: 10;
+  position: relative; width: 100vw; height: 100vh; height: 100dvh; z-index: 10;
 }
 .slide {
   position: absolute; inset: 0;
@@ -856,6 +856,10 @@ table.budget-tbl tr.total-row td {
 .ov-item .t { font-size: 18px; font-weight: 900; color: var(--ink); margin-top: 6px; line-height: 1.3; }
 
 /* Responsive adjustments */
+.gantt-scroll-hint { display: none; }
+.table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.mobile-nav-label { display: none; }
+
 @media (max-width: 1180px) {
   .slide { padding: 68px 28px 54px; }
   .cover-wrap, .dept-layout, .syllabus-layout, .a3-layout, .budget-bottom { grid-template-columns: 1fr; }
@@ -863,6 +867,214 @@ table.budget-tbl tr.total-row td {
   .outline-grid, .flow-3, .ring-3-grid, .budget-top, .photo-grid { grid-template-columns: repeat(2, 1fr); }
   .spec-grid-4, .stairs-grid { grid-template-columns: repeat(2, 1fr); }
   .slide-inner { justify-content: flex-start; overflow-y: auto; padding-right: 6px; }
+}
+
+@media (max-width: 768px) {
+  /* Top HUD compact */
+  .hud-top { top: max(10px, env(safe-area-inset-top)); left: 12px; right: 12px; }
+  #section-tag { padding: 6px 12px; font-size: 13px; gap: 6px; max-width: 44vw; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #section-tag .dot { width: 8px; height: 8px; flex-shrink: 0; }
+  .hud-controls { gap: 6px; }
+  .hud-btn { padding: 6px 11px; font-size: 13px; }
+  .hud-btn-fs { display: none; }
+  #pageInfo { padding: 6px 12px; font-size: 14px; }
+
+  /* Bottom Touch-Friendly Navigation Bar */
+  #hint {
+    bottom: max(10px, env(safe-area-inset-bottom));
+    left: 12px; right: 12px; transform: none;
+    justify-content: space-between; padding: 6px 10px; gap: 8px;
+    border-radius: 16px;
+  }
+  .desktop-hint-text { display: none; }
+  .mobile-nav-label { display: inline; font-size: 13px; color: var(--ink-3); font-weight: 700; }
+  .nav-arrow {
+    padding: 8px 18px; font-size: 16px; border-radius: 12px;
+    background: rgba(2,132,199,0.12); color: var(--cyan);
+  }
+
+  /* Slide Stage & Smooth Vertical Scroll per Slide */
+  .slide {
+    padding: calc(56px + env(safe-area-inset-top)) 14px calc(70px + env(safe-area-inset-bottom));
+    align-items: flex-start;
+  }
+  .slide-inner {
+    height: 100%; overflow-y: auto; overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    justify-content: flex-start;
+    padding: 4px 2px 18px;
+  }
+
+  /* Mobile Typography */
+  .kicker { font-size: 13px; letter-spacing: 1px; margin-bottom: 6px; }
+  .slide-title { font-size: 26px; margin-bottom: 14px; line-height: 1.25; }
+  .card { padding: 16px 16px; border-radius: 18px; }
+  .pill { font-size: 13px; padding: 4px 10px; }
+
+  /* Slide 1: Cover */
+  .cover-wrap { gap: 20px; }
+  .cover-badge { font-size: 14px; padding: 7px 14px; margin-bottom: 14px; }
+  .cover-title { font-size: 36px; margin-bottom: 12px; }
+  .cover-school { font-size: 22px; margin-bottom: 16px; letter-spacing: 1px; }
+  .cover-meta { gap: 10px; margin-bottom: 8px; }
+  .meta-chip { font-size: 15px; padding: 8px 14px; border-radius: 12px; }
+  .cover-kpi-grid { gap: 12px; }
+  .cover-kpi { padding: 16px 12px; border-radius: 18px; }
+  .cover-kpi .big { font-size: 32px; }
+  .cover-kpi .lbl { font-size: 14px; }
+
+  /* Slide 2: Outline */
+  .outline-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .outline-card { padding: 16px 14px; min-height: 136px; }
+  .outline-num { font-size: 30px; }
+  .outline-title { font-size: 18px; margin: 8px 0 4px; }
+  .outline-sub { font-size: 13px; line-height: 1.35; }
+
+  /* Slide 3: Departments */
+  .dept-layout { gap: 16px; }
+  .bar-row { grid-template-columns: 92px 1fr 42px; gap: 8px; margin-bottom: 11px; }
+  .bar-label { font-size: 14px; }
+  .bar-track { height: 20px; }
+  .bar-val { font-size: 15px; }
+  .dept-matrix { grid-template-columns: 1fr; gap: 10px; }
+  .dept-card { padding: 12px 14px; }
+  .dept-card h4 { font-size: 17px; }
+  .dept-tag { font-size: 14px; padding: 4px 10px; }
+
+  /* Slide 4: Plan A */
+  .flow-3 { grid-template-columns: 1fr; gap: 12px; margin-bottom: 16px; }
+  .flow-step { padding: 16px; }
+  .flow-step .step-no { font-size: 15px; }
+  .flow-step h3 { font-size: 19px; }
+  .flow-step p { font-size: 15px; }
+  .spec-grid-4 { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .spec-card { padding: 14px 10px; }
+  .spec-card .ico { font-size: 26px; margin-bottom: 4px; }
+  .spec-card .lbl { font-size: 13px; }
+  .spec-card .val { font-size: 17px; }
+
+  /* Slide 5: Vertical Timeline on Mobile */
+  .timeline-bar {
+    grid-template-columns: 1fr; gap: 10px;
+    padding-left: 26px; padding-top: 0; margin-bottom: 18px;
+  }
+  .timeline-bar::before {
+    top: 10px; bottom: 10px; left: 9px; right: auto; width: 4px; height: auto;
+  }
+  .timeline-bar::after {
+    top: 10px; left: 9px; width: 4px !important; height: 56%;
+    background: linear-gradient(180deg, #10b981, #06b6d4, #8b5cf6);
+  }
+  .tl-node { text-align: left; padding: 12px 14px; display: flex; align-items: center; gap: 12px; }
+  .tl-dot { position: absolute; left: -27px; margin: 0; width: 18px; height: 18px; border-width: 3px; }
+  .tl-date { font-size: 14px; min-width: 82px; }
+  .tl-text { font-size: 15px; margin-top: 0; }
+  .ring-3-grid { grid-template-columns: 1fr; gap: 12px; }
+  .ring-card { padding: 14px; gap: 14px; }
+  .ring-svg { width: 78px; height: 78px; }
+  .ring-info h3 { font-size: 18px; }
+  .ring-info p { font-size: 14px; }
+
+  /* Slide 6: Donut Syllabus */
+  .syllabus-layout { gap: 16px; }
+  .donut-svg { width: 230px; height: 230px; }
+  .donut-center .num { font-size: 44px; }
+  .donut-center .sub { font-size: 15px; }
+  .btn-glow { font-size: 16px; padding: 10px 20px; width: 100%; max-width: 300px; }
+  .unit-card { padding: 13px 14px; gap: 10px; }
+  .unit-card h4 { font-size: 17px; }
+  .unit-card p { font-size: 14px; }
+  .unit-hrs { font-size: 20px; }
+
+  /* Slide 7: A2 Workshops */
+  .workshop-hub { gap: 14px; }
+  .hub-center { order: -1; padding: 16px; }
+  .hub-center .prof { font-size: 24px; }
+  .ws-card { padding: 18px 16px; }
+  .ws-date { font-size: 17px; flex-wrap: wrap; }
+  .ws-card h3 { font-size: 21px; }
+  .ws-card p { font-size: 16px; }
+
+  /* Slide 8: A3 Courses */
+  .a3-layout { gap: 16px; }
+  .course-bar-card { padding: 18px 16px; gap: 16px; }
+  .c-bar-item h3 { font-size: 19px; flex-wrap: wrap; gap: 8px; }
+  .course-link { flex-wrap: wrap; gap: 6px; }
+  .course-link .link-badge { font-size: 13px; padding: 3px 10px; }
+  .c-bar-track { height: 36px; }
+  .c-bar-fill { font-size: 13px; padding-left: 10px; white-space: nowrap; }
+  .kpi-stack { grid-template-rows: auto; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .kpi-big-card { flex-direction: column; align-items: flex-start; gap: 10px; padding: 16px 14px; }
+  .kpi-big-card .kpi-num { font-size: 38px; }
+
+  /* Slide 9: A4 Bridge */
+  .bridge-diagram { gap: 8px; margin-bottom: 16px; }
+  .school-box { padding: 16px; }
+  .school-box h3 { font-size: 22px; }
+  .school-box p { font-size: 15px; }
+  .bridge-arrow svg { width: 96px; height: 48px; transform: rotate(90deg); margin: 4px 0; }
+
+  /* Slide 10: Plan B Stairs */
+  .stairs-grid { grid-template-columns: 1fr; gap: 12px; min-height: auto; }
+  .stair-card { min-height: auto !important; padding: 16px; gap: 8px; }
+  .stair-date { font-size: 16px; }
+  .stair-title { font-size: 20px; margin: 4px 0; }
+  .stair-metric { font-size: 32px; }
+  .stair-desc { font-size: 15px; }
+
+  /* Slide 11: Plan C Gantt */
+  .gantt-scroll-hint { display: block; font-size: 13px; color: var(--cyan); font-weight: 800; margin-bottom: 8px; text-align: right; }
+  .gantt-box { padding: 14px; overflow-x: auto; -webkit-overflow-scrolling: touch; margin-bottom: 14px; }
+  .gantt-header, .gantt-row { min-width: 620px; grid-template-columns: 170px repeat(6, 1fr); }
+  .gantt-header { font-size: 14px; }
+  .gantt-label { font-size: 15px; }
+  .gantt-bar { height: 30px; font-size: 13px; }
+
+  /* Slide 12: Budget */
+  .budget-top { grid-template-columns: 1fr; gap: 12px; margin-bottom: 14px; }
+  .gauge-card { padding: 14px 16px; gap: 14px; }
+  .gauge-svg { width: 84px; height: 84px; }
+  .gauge-val { font-size: 30px; }
+  .gauge-lbl { font-size: 17px; }
+  .gauge-sub { font-size: 14px; }
+  .budget-bottom { gap: 14px; }
+  .b-group-hdr { font-size: 16px; }
+  table.budget-tbl { font-size: 14px; }
+  table.budget-tbl th, table.budget-tbl td { padding: 10px 6px; white-space: nowrap; }
+  table.budget-tbl tr.total-row td { font-size: 15px; }
+
+  /* Slide 13: Photos */
+  .photo-grid { grid-template-columns: 1fr; gap: 14px; }
+  .photo-img-wrap { height: 200px; }
+  .photo-cap { font-size: 16px; padding: 10px 14px; }
+
+  /* Slide 14: Challenges & Solutions */
+  .cs-list { gap: 14px; }
+  .cs-row { grid-template-columns: 1fr; gap: 6px; }
+  .cs-arrow { transform: rotate(90deg); font-size: 22px; height: 24px; }
+  .cs-problem, .cs-solution { padding: 14px 16px; }
+  .cs-problem h4, .cs-solution h4 { font-size: 17px; }
+  .cs-problem p, .cs-solution p { font-size: 15px; }
+  .cross-chip { font-size: 13px; }
+
+  /* Slide 15: Closing */
+  .closing-big { font-size: 46px; margin-bottom: 14px; }
+  .closing-sub { font-size: 20px; letter-spacing: 3px; margin-bottom: 22px; }
+
+  /* Modals on Mobile */
+  .modal { padding: 14px; }
+  .modal-content img { width: 94vw; max-height: 74vh; }
+  .modal-content img.portrait { width: 92vw; height: auto; max-height: 76vh; }
+  .modal-cap { font-size: 16px; }
+  .modal-nav { width: 44px; height: 44px; font-size: 20px; top: auto; bottom: 20px; transform: none; }
+  .modal-nav:hover { transform: scale(1.06); }
+  #lbPrev { left: 20px; }
+  #lbNext { right: 20px; }
+  .modal-close { top: 14px; right: 14px; width: 42px; height: 42px; font-size: 20px; }
+  .overview-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; max-height: 82vh; overflow-y: auto; padding: 4px; }
+  .ov-item { padding: 12px; }
+  .ov-item .n { font-size: 12px; }
+  .ov-item .t { font-size: 14px; }
 }
 </style>
 </head>
@@ -874,8 +1086,8 @@ table.budget-tbl tr.total-row td {
 <header class="hud-top">
   <div id="section-tag"><span class="dot"></span><span id="section-text">封面</span></div>
   <div class="hud-controls">
-    <button class="hud-btn" onclick="toggleOverview()" title="投影片總覽 (G)">⊞ 目錄總覽</button>
-    <button class="hud-btn" onclick="toggleFullscreen()" title="全螢幕 (F)">⛶ 全螢幕</button>
+    <button class="hud-btn" onclick="toggleOverview()" title="投影片總覽 (G)">⊞ 目錄</button>
+    <button class="hud-btn hud-btn-fs" onclick="toggleFullscreen()" title="全螢幕 (F)">⛶ 全螢幕</button>
     <div id="pageInfo">01 / 15</div>
   </div>
 </header>
@@ -1432,6 +1644,7 @@ table.budget-tbl tr.total-row td {
     <div class="kicker anim d1" style="color:var(--cyan);">PLAN C · C1 區域交流 ➔ C2 數位教材 ➔ C3 上傳擴散</div>
     <h2 class="slide-title anim d1">計畫 C：區域社群深化分享甘特圖</h2>
 
+    <div class="gantt-scroll-hint">← 左右滑動檢視完整甘特圖 →</div>
     <div class="gantt-box anim d2">
       <div class="gantt-header">
         <div style="text-align:left;">工作項目</div>
@@ -1549,6 +1762,7 @@ table.budget-tbl tr.total-row td {
       </div>
 
       <div class="card" style="display:flex;align-items:center;">
+        <div class="table-wrap">
         <table class="budget-tbl">
           <thead>
             <tr><th>項目（新台幣）</th><th>人事費</th><th>業務費</th><th>合計</th></tr>
@@ -1559,6 +1773,7 @@ table.budget-tbl tr.total-row td {
             <tr class="total-row"><td>執行率</td><td>35.08%</td><td>22.62%</td><td>28.53%</td></tr>
           </tbody>
         </table>
+        </div>
       </div>
     </div>
   </div>
@@ -1699,7 +1914,8 @@ table.budget-tbl tr.total-row td {
 <!-- Bottom Navigation Bar -->
 <div id="hint">
   <button class="nav-arrow" onclick="prevSlide()" title="上一頁">◀</button>
-  <span>方向鍵 / 空白鍵換頁 · <strong>G</strong> 目錄 · <strong>F</strong> 全螢幕</span>
+  <span class="desktop-hint-text">方向鍵 / 空白鍵換頁 · <strong>G</strong> 目錄 · <strong>F</strong> 全螢幕</span>
+  <span class="mobile-nav-label">左右滑動或點擊切換</span>
   <button class="nav-arrow" onclick="nextSlide()" title="下一頁">▶</button>
 </div>
 
@@ -1786,6 +2002,8 @@ function goto(n) {
       sectionTextEl.textContent = s.dataset.section;
       setAuroraTheme(parseInt(s.dataset.theme || '0', 10));
       animateCountUps(s);
+      const inner = s.querySelector('.slide-inner');
+      if (inner) inner.scrollTop = 0;
     }
   });
   progressBar.style.width = ((current / totalSlides) * 100) + '%';
@@ -1888,11 +2106,47 @@ window.addEventListener('keydown', (e) => {
 });
 
 document.getElementById('deck').addEventListener('click', (e) => {
+  if (window.innerWidth <= 768) return; // Disable edge-click on mobile to avoid scroll/tap conflict
   if (e.target.closest('button, .outline-card, .photo-card, .unit-card, .donut-seg, a, table')) return;
   const x = e.clientX / window.innerWidth;
   if (x > 0.72) nextSlide();
   else if (x < 0.28) prevSlide();
 });
+
+/* ==================== MOBILE TOUCH SWIPE NAVIGATION ==================== */
+let touchStartX = 0, touchStartY = 0;
+document.getElementById('deck').addEventListener('touchstart', (e) => {
+  if (e.touches.length !== 1) return;
+  touchStartX = e.touches[0].clientX;
+  touchStartY = e.touches[0].clientY;
+}, { passive: true });
+
+document.getElementById('deck').addEventListener('touchend', (e) => {
+  if (e.changedTouches.length !== 1) return;
+  if (e.target.closest('.gantt-box, .table-wrap')) return; // Let horizontal scrollers scroll
+  const dx = e.changedTouches[0].clientX - touchStartX;
+  const dy = e.changedTouches[0].clientY - touchStartY;
+  if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+    if (dx < 0) nextSlide();
+    else prevSlide();
+  }
+}, { passive: true });
+
+lightboxModal.addEventListener('touchstart', (e) => {
+  if (e.touches.length !== 1) return;
+  touchStartX = e.touches[0].clientX;
+  touchStartY = e.touches[0].clientY;
+}, { passive: true });
+
+lightboxModal.addEventListener('touchend', (e) => {
+  if (galleryIdx < 0 || e.changedTouches.length !== 1) return;
+  const dx = e.changedTouches[0].clientX - touchStartX;
+  const dy = e.changedTouches[0].clientY - touchStartY;
+  if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+    if (dx < 0) stepGallery(1);
+    else stepGallery(-1);
+  }
+}, { passive: true });
 
 /* ==================== DYNAMIC PASTEL AURORA CANVAS (LIGHT THEME) ==================== */
 const canvas = document.getElementById('aurora-canvas');
