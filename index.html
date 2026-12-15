@@ -452,6 +452,44 @@ html, body {
 .slide.active .ring-fg { stroke-dashoffset: var(--dash); }
 .ring-info h3 { font-size: 22px; font-weight: 900; color: var(--ink); margin-bottom: 6px; }
 .ring-info p { font-size: 18px; color: var(--ink-2); line-height: 1.45; font-weight: 500; }
+.a1-extra-grid {
+  display: grid; grid-template-columns: 1.35fr 0.85fr; gap: 18px; margin-top: 16px;
+}
+.a1-extra-card {
+  padding: 15px 20px; border-radius: 18px;
+  background: rgba(255,255,255,0.92);
+  border: 1.5px solid rgba(225,29,72,0.28);
+  border-left: 5px solid var(--c, var(--coral));
+  box-shadow: 0 8px 22px rgba(15,23,42,0.06);
+}
+.a1-extra-hdr {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  font-size: 18px; font-weight: 900; color: var(--c, var(--coral)); margin-bottom: 8px;
+}
+.member-tags {
+  display: flex; flex-wrap: wrap; gap: 6px;
+}
+.member-chip {
+  font-size: 15px; font-weight: 800; padding: 4px 10px; border-radius: 10px;
+  background: rgba(15,23,42,0.06); color: var(--ink);
+  border: 1px solid rgba(15,23,42,0.08);
+}
+.member-chip small { font-size: 13px; font-weight: 700; color: var(--ink-3); margin-left: 3px; }
+.member-chip.lead {
+  background: rgba(225,29,72,0.1); border-color: rgba(225,29,72,0.32); color: #9f1239;
+}
+.adjust-flow {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 8px;
+  font-size: 16px; font-weight: 800; color: var(--ink);
+}
+.adjust-pill {
+  padding: 6px 12px; border-radius: 12px;
+  background: rgba(15,23,42,0.06); border: 1px solid rgba(15,23,42,0.12);
+}
+.adjust-pill.target {
+  background: linear-gradient(90deg, rgba(2,132,199,0.15), rgba(124,58,237,0.15));
+  border: 1.5px solid rgba(124,58,237,0.45); color: #5b21b6;
+}
 
 /* ==================== SLIDE 6: SYLLABUS DONUT ==================== */
 .syllabus-layout {
@@ -981,6 +1019,11 @@ table.budget-tbl tr.total-row td {
   .ring-svg { width: 78px; height: 78px; }
   .ring-info h3 { font-size: 18px; }
   .ring-info p { font-size: 14px; }
+  .a1-extra-grid { grid-template-columns: 1fr; gap: 12px; margin-top: 12px; }
+  .a1-extra-card { padding: 13px 14px; }
+  .a1-extra-hdr { font-size: 16px; }
+  .member-chip { font-size: 13px; padding: 3px 8px; }
+  .adjust-flow { font-size: 14px; }
 
   /* Slide 6: Donut Syllabus */
   .syllabus-layout { gap: 16px; }
@@ -1309,71 +1352,107 @@ table.budget-tbl tr.total-row td {
     <div class="kicker anim d1" style="color:var(--purple);">PLAN A1 · 進度追蹤與量化指標</div>
     <h2 class="slide-title title-purple anim d1">A1 辦理進度與績效：自動化機器人社群</h2>
 
-    <div class="timeline-bar anim d2">
+    <div class="timeline-bar anim d2" style="margin-bottom:16px;">
       <div class="tl-node">
         <div class="tl-dot done"></div>
         <div class="tl-date">115/09/09</div>
-        <div class="tl-text">第 1 次社群會議<br><span style="color:var(--emerald);font-size:16px;">成立社群・定案科目</span></div>
+        <div class="tl-text">第 1 次社群會議<br><span style="color:var(--emerald);font-size:15px;">成立社群・定案科目</span></div>
       </div>
       <div class="tl-node">
         <div class="tl-dot done"></div>
         <div class="tl-date">115/10/07</div>
-        <div class="tl-text">第 2 次社群會議<br><span style="color:var(--emerald);font-size:16px;">116 新增科目・審教案</span></div>
+        <div class="tl-text">第 2 次社群會議<br><span style="color:var(--emerald);font-size:15px;">116 新增科目・審教案</span></div>
       </div>
       <div class="tl-node">
         <div class="tl-dot done"></div>
         <div class="tl-date">115/11/04</div>
-        <div class="tl-text">第 3 次社群會議<br><span style="color:var(--emerald);font-size:16px;">續審自編教案內容</span></div>
+        <div class="tl-text">第 3 次社群會議<br><span style="color:var(--emerald);font-size:15px;">續審自編教案內容</span></div>
       </div>
       <div class="tl-node">
         <div class="tl-dot plan"></div>
         <div class="tl-date" style="color:var(--amber);">預計 116/04</div>
-        <div class="tl-text">完成自編教材 1 件<br><span style="color:var(--amber);font-size:16px;">教案含評量（9 節）</span></div>
+        <div class="tl-text">完成自編教材 1 件<br><span style="color:var(--amber);font-size:15px;">教案含評量（9 節）</span></div>
       </div>
       <div class="tl-node">
         <div class="tl-dot plan"></div>
         <div class="tl-date" style="color:var(--purple);">預計 116/06</div>
-        <div class="tl-text">申請課程調整<br><span style="color:var(--purple);font-size:16px;">115-116 入學適用</span></div>
+        <div class="tl-text">申請課程調整<br><span style="color:var(--purple);font-size:15px;">115-116 入學適用</span></div>
       </div>
     </div>
 
     <div class="ring-3-grid anim d3">
-      <div class="card ring-card" style="border-top:5px solid var(--emerald);">
-        <svg class="ring-svg" viewBox="0 0 100 100">
+      <div class="card ring-card" style="border-top:5px solid var(--emerald);padding:15px 18px;">
+        <svg class="ring-svg" viewBox="0 0 100 100" style="width:90px;height:90px;">
           <circle class="ring-bg" cx="50" cy="50" r="45"/>
           <circle class="ring-fg" cx="50" cy="50" r="45" stroke="var(--emerald)" style="--dash:0;"/>
           <text x="50" y="56" text-anchor="middle" fill="#059669" font-size="22" font-weight="900" font-family="JetBrains Mono" transform="rotate(90 50 50)">100%</text>
         </svg>
         <div class="ring-info">
-          <span class="pill pill-emerald" style="margin-bottom:6px;">A1.1 社群運作</span>
-          <h3>已召開 3 次共備</h3>
-          <p>成立「自動化機器人」社群，推動電機科「機器人產業應用」。</p>
+          <span class="pill pill-emerald" style="margin-bottom:4px;font-size:14px;">A1.1 社群運作</span>
+          <h3 style="font-size:20px;">已召開 3 次共備</h3>
+          <p style="font-size:16px;">成立「自動化機器人」社群（11 人），推動「機器人產業應用」。</p>
         </div>
       </div>
 
-      <div class="card ring-card" style="border-top:5px solid var(--cyan);">
-        <svg class="ring-svg" viewBox="0 0 100 100">
+      <div class="card ring-card" style="border-top:5px solid var(--cyan);padding:15px 18px;">
+        <svg class="ring-svg" viewBox="0 0 100 100" style="width:90px;height:90px;">
           <circle class="ring-bg" cx="50" cy="50" r="45"/>
           <circle class="ring-fg" cx="50" cy="50" r="45" stroke="var(--cyan)" style="--dash:99;"/>
           <text x="50" y="56" text-anchor="middle" fill="#0284c7" font-size="22" font-weight="900" font-family="JetBrains Mono" transform="rotate(90 50 50)">65%</text>
         </svg>
         <div class="ring-info">
-          <span class="pill pill-cyan" style="margin-bottom:6px;">A1.2 教材教案</span>
-          <h3>擇定第 2 單元 9 節</h3>
-          <p>馬達運作及控制原理、機器人控制系統；116/4 完成教材與教案各 1 件。</p>
+          <span class="pill pill-cyan" style="margin-bottom:4px;font-size:14px;">A1.2 教材教案</span>
+          <h3 style="font-size:20px;">擇定第 2 單元 9 節</h3>
+          <p style="font-size:16px;">馬達運作控制原理、機器人控制系統；116/4 完成教材教案各 1 件。</p>
         </div>
       </div>
 
-      <div class="card ring-card" style="border-top:5px solid var(--amber);">
-        <svg class="ring-svg" viewBox="0 0 100 100">
+      <div class="card ring-card" style="border-top:5px solid var(--amber);padding:15px 18px;">
+        <svg class="ring-svg" viewBox="0 0 100 100" style="width:90px;height:90px;">
           <circle class="ring-bg" cx="50" cy="50" r="45"/>
           <circle class="ring-fg" cx="50" cy="50" r="45" stroke="var(--amber)" style="--dash:212;"/>
           <text x="50" y="56" text-anchor="middle" fill="#d97706" font-size="19" font-weight="900" font-family="Noto Sans TC" transform="rotate(90 50 50)">待邀</text>
         </svg>
         <div class="ring-info">
-          <span class="pill pill-amber" style="margin-bottom:6px;">A1.3 群科中心</span>
-          <h3>配合發展參考教材</h3>
-          <p>已做好準備配合辦理，目前尚未接到群科中心正式邀請。</p>
+          <span class="pill pill-amber" style="margin-bottom:4px;font-size:14px;">A1.3 群科中心</span>
+          <h3 style="font-size:20px;">配合發展參考教材</h3>
+          <p style="font-size:16px;">已做好準備配合辦理，目前尚未接到群科中心正式邀請。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Added from PDF p.3 red highlights -->
+    <div class="a1-extra-grid anim d4">
+      <div class="a1-extra-card" style="--c:var(--coral);">
+        <div class="a1-extra-hdr">
+          <span>👥 自動化機器人社群成員（跨群科＋一般學科）</span>
+          <span class="pill pill-coral" style="font-size:14px;">計 11 人</span>
+        </div>
+        <div class="member-tags">
+          <span class="member-chip lead">吳國瑞<small>電機科主任</small></span>
+          <span class="member-chip">尹維祥<small>電機科</small></span>
+          <span class="member-chip">陳建斌<small>電機科</small></span>
+          <span class="member-chip lead">陳文正<small>農經科主任</small></span>
+          <span class="member-chip">邱炫達<small>農場經營科</small></span>
+          <span class="member-chip lead">李明錡<small>農機科主任</small></span>
+          <span class="member-chip">邱蕙萍<small>食品加工科</small></span>
+          <span class="member-chip">郭政郎<small>自然科</small></span>
+          <span class="member-chip">陳昱誌<small>數學科</small></span>
+          <span class="member-chip">蔡晧中<small>數學科</small></span>
+          <span class="member-chip">謝炎和<small>英文科</small></span>
+        </div>
+      </div>
+
+      <div class="a1-extra-card" style="--c:var(--purple);">
+        <div class="a1-extra-hdr">
+          <span>🔄 116/06 課程調整具體規劃（高二下）</span>
+        </div>
+        <div class="adjust-flow">
+          <span class="adjust-pill">電子學精讀 (1 學分)</span>
+          <span style="color:var(--ink-3);">＋</span>
+          <span class="adjust-pill">電工機械精讀 (1 學分)</span>
+          <span style="color:var(--coral);font-size:20px;">➔</span>
+          <span class="adjust-pill target">🤖 機器人產業應用 (2 學分)</span>
         </div>
       </div>
     </div>
