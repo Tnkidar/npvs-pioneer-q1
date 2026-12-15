@@ -653,6 +653,50 @@ html, body {
 .stair-metric { font-family: var(--font-mono); font-size: 46px; font-weight: 900; line-height: 1.1; }
 .stair-desc { font-size: 19px; color: var(--ink-2); margin-top: 8px; line-height: 1.45; font-weight: 600; }
 
+/* ==================== NEW SLIDE 11: PLAN B CROSS-DEPT SHOWCASE ==================== */
+.strategy-banner {
+  display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 14px;
+  padding: 18px 26px; border-radius: 20px; margin-bottom: 24px;
+  background: linear-gradient(135deg, rgba(209,250,229,0.9), rgba(224,242,254,0.9));
+  border: 2px solid rgba(5,150,105,0.45);
+  box-shadow: 0 10px 28px rgba(5,150,105,0.1);
+}
+.strategy-step {
+  padding: 8px 18px; border-radius: 999px;
+  background: #fff; border: 1.5px solid rgba(15,23,42,0.12);
+  font-size: 20px; font-weight: 900; color: var(--ink);
+  box-shadow: 0 4px 12px rgba(15,23,42,0.06);
+}
+.strategy-step.final {
+  background: linear-gradient(90deg, #059669, #0284c7); color: #fff; border-color: transparent;
+}
+.strategy-arr { font-size: 24px; font-weight: 900; color: var(--emerald); }
+
+.cross-proj-grid {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 26px;
+}
+.cross-proj-card {
+  padding: 28px 30px; border-radius: 26px;
+  background: var(--glass-strong);
+  border: 2.5px solid var(--c);
+  box-shadow: 0 16px 40px rgba(15,23,42,0.1);
+  display: flex; flex-direction: column; justify-content: space-between; gap: 18px;
+}
+.cross-proj-card .proj-icon { font-size: 46px; line-height: 1; }
+.cross-proj-card h3 { font-size: clamp(26px, 2.3vw, 34px); font-weight: 900; color: var(--ink); line-height: 1.25; }
+.cross-proj-card .proj-sub { font-size: 19px; color: var(--ink-2); font-weight: 600; line-height: 1.5; }
+.dept-nodes {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+  padding: 16px 18px; border-radius: 18px;
+  background: rgba(15,23,42,0.04); border: 1.5px dashed rgba(15,23,42,0.16);
+}
+.dept-node {
+  padding: 8px 16px; border-radius: 12px;
+  font-size: 19px; font-weight: 900; color: #fff;
+  box-shadow: 0 4px 12px rgba(15,23,42,0.14);
+}
+.dept-plus { font-size: 22px; font-weight: 900; color: var(--ink-3); }
+
 /* ==================== SLIDE 11: PLAN C GANTT ==================== */
 .gantt-box {
   background: var(--glass-strong); border: 1.5px solid var(--border);
@@ -1071,6 +1115,17 @@ table.budget-tbl tr.total-row td {
   .stair-title { font-size: 20px; margin: 4px 0; }
   .stair-metric { font-size: 32px; }
   .stair-desc { font-size: 15px; }
+  .strategy-banner { padding: 14px; gap: 8px; margin-bottom: 16px; }
+  .strategy-step { font-size: 15px; padding: 6px 12px; }
+  .strategy-arr { font-size: 18px; }
+  .cross-proj-grid { grid-template-columns: 1fr; gap: 14px; }
+  .cross-proj-card { padding: 18px 16px; gap: 12px; }
+  .cross-proj-card .proj-icon { font-size: 34px; }
+  .cross-proj-card h3 { font-size: 22px; }
+  .cross-proj-card .proj-sub { font-size: 15px; }
+  .dept-nodes { padding: 12px; gap: 6px; }
+  .dept-node { font-size: 15px; padding: 6px 11px; }
+  .dept-plus { font-size: 16px; }
 
   /* Slide 11: Plan C Gantt */
   .gantt-scroll-hint { display: block; font-size: 13px; color: var(--cyan); font-weight: 800; margin-bottom: 8px; text-align: right; }
@@ -1138,7 +1193,7 @@ table.budget-tbl tr.total-row td {
   <div class="hud-controls">
     <button class="hud-btn" onclick="toggleOverview()" title="投影片總覽 (G)">⊞ 目錄</button>
     <button class="hud-btn hud-btn-fs" onclick="toggleFullscreen()" title="全螢幕 (F)">⛶ 全螢幕</button>
-    <div id="pageInfo">01 / 15</div>
+    <div id="pageInfo">01 / 16</div>
   </div>
 </header>
 
@@ -1206,21 +1261,21 @@ table.budget-tbl tr.total-row td {
           <div class="outline-sub">專題實作・跨群科合作與競賽機制</div>
         </div>
       </div>
-      <div class="card outline-card anim d4" style="--c:var(--purple);" onclick="goto(11)">
+      <div class="card outline-card anim d4" style="--c:var(--purple);" onclick="goto(12)">
         <div class="outline-num">04</div>
         <div>
           <div class="outline-title">計畫 C 執行概況</div>
           <div class="outline-sub">區域社群深化・數位教材製作與分享</div>
         </div>
       </div>
-      <div class="card outline-card anim d5" style="--c:var(--amber);" onclick="goto(12)">
+      <div class="card outline-card anim d5" style="--c:var(--amber);" onclick="goto(13)">
         <div class="outline-num">05</div>
         <div>
           <div class="outline-title">經費執行概況</div>
           <div class="outline-sub">核定 150 萬・人事 / 業務執行率儀表</div>
         </div>
       </div>
-      <div class="card outline-card anim d6" style="--c:var(--coral);" onclick="goto(14)">
+      <div class="card outline-card anim d6" style="--c:var(--coral);" onclick="goto(15)">
         <div class="outline-num">06</div>
         <div>
           <div class="outline-title">遭遇問題與改進作法</div>
@@ -1726,8 +1781,62 @@ table.budget-tbl tr.total-row td {
   </div>
 </section>
 
-<!-- ==================== SLIDE 11: 計畫 C 區域社群深化 ==================== -->
-<section class="slide" data-slide="11" data-section="計畫 C 執行概況" data-title="計畫 C：區域社群深化與數位分享" data-theme="0">
+<!-- ==================== SLIDE 11: 計畫 B 跨群科先行實戰（新增） ==================== -->
+<section class="slide" data-slide="11" data-section="計畫 B 執行概況" data-title="計畫 B：跨群科先行實作 2 件專題" data-theme="5">
+  <div class="slide-inner">
+    <div class="kicker anim d1" style="color:var(--emerald);">PLAN B · 改進作法 · 校長協調先行實作 2 件跨群科專題</div>
+    <h2 class="slide-title title-magenta anim d1">計畫 B：精進專題實作推動跨科合作</h2>
+
+    <div class="strategy-banner anim d2">
+      <span class="strategy-step">✅ 校長協調各科先行實作</span>
+      <span class="strategy-arr">➔</span>
+      <span class="strategy-step">2 件跨群科專題實戰</span>
+      <span class="strategy-arr">➔</span>
+      <span class="strategy-step final">先實戰再轉化為常態跨科合作機制</span>
+    </div>
+
+    <div class="cross-proj-grid">
+      <div class="cross-proj-card anim d3" style="--c:var(--cyan);">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span class="pill pill-cyan" style="font-size:16px;">跨群科專題 01 · 4 科跨界</span>
+          <span class="proj-icon">☕</span>
+        </div>
+        <div>
+          <h3>行動咖啡車</h3>
+          <p class="proj-sub" style="margin-top:8px;">整合機電控制、車輛改裝、飲品調製與美學服務，打造四科協作之行動實作載具。</p>
+        </div>
+        <div class="dept-nodes">
+          <span class="dept-node" style="background:linear-gradient(135deg,#7c3aed,#6366f1);">⚡ 電機</span>
+          <span class="dept-plus">＋</span>
+          <span class="dept-node" style="background:linear-gradient(135deg,#0284c7,#3b82f6);">🚗 汽車</span>
+          <span class="dept-plus">＋</span>
+          <span class="dept-node" style="background:linear-gradient(135deg,#d97706,#ea580c);">🥫 食加</span>
+          <span class="dept-plus">＋</span>
+          <span class="dept-node" style="background:linear-gradient(135deg,#db2777,#e11d48);">🏠 家政</span>
+        </div>
+      </div>
+
+      <div class="cross-proj-card anim d4" style="--c:var(--emerald);">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span class="pill pill-emerald" style="font-size:16px;">跨群科專題 02 · 2 科跨界</span>
+          <span class="proj-icon">🍫</span>
+        </div>
+        <div>
+          <h3>可可樹栽培與黑巧克力風味</h3>
+          <p class="proj-sub" style="margin-top:8px;">從產地到餐桌：結合在地農藝栽培管理與食品加工發酵技術，探討黑巧克力風味表現。</p>
+        </div>
+        <div class="dept-nodes">
+          <span class="dept-node" style="background:linear-gradient(135deg,#059669,#10b981);">🌱 農經</span>
+          <span class="dept-plus">＋</span>
+          <span class="dept-node" style="background:linear-gradient(135deg,#d97706,#ea580c);">🥫 食加</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SLIDE 12: 計畫 C 區域社群深化 ==================== -->
+<section class="slide" data-slide="12" data-section="計畫 C 執行概況" data-title="計畫 C：區域社群深化與數位分享" data-theme="0">
   <div class="slide-inner">
     <div class="kicker anim d1" style="color:var(--cyan);">PLAN C · C1 區域交流 ➔ C2 數位教材 ➔ C3 上傳擴散</div>
     <h2 class="slide-title anim d1">計畫 C：區域社群深化分享甘特圖</h2>
@@ -1773,8 +1882,8 @@ table.budget-tbl tr.total-row td {
   </div>
 </section>
 
-<!-- ==================== SLIDE 12: 經費執行概況 ==================== -->
-<section class="slide" data-slide="12" data-section="經費執行概況" data-title="115 學年度經費執行概況" data-theme="2">
+<!-- ==================== SLIDE 13: 經費執行概況 ==================== -->
+<section class="slide" data-slide="13" data-section="經費執行概況" data-title="115 學年度經費執行概況" data-theme="2">
   <div class="slide-inner">
     <div class="kicker anim d1" style="color:var(--emerald);">BUDGET EXECUTION · 核定總額 NT$ 1,500,000</div>
     <h2 class="slide-title title-emerald anim d1">經費執行概況：執行率儀表與對比分析</h2>
@@ -1867,8 +1976,8 @@ table.budget-tbl tr.total-row td {
   </div>
 </section>
 
-<!-- ==================== SLIDE 13: 計畫執行照片 ==================== -->
-<section class="slide" data-slide="13" data-section="執行實景" data-title="計畫執行照片實錄" data-theme="1">
+<!-- ==================== SLIDE 14: 計畫執行照片 ==================== -->
+<section class="slide" data-slide="14" data-section="執行實景" data-title="計畫執行照片實錄" data-theme="1">
   <div class="slide-inner">
     <div class="kicker anim d1" style="color:var(--cyan);">GALLERY · 點擊任一照片可全螢幕放大並左右切換</div>
     <h2 class="slide-title anim d1">計畫執行照片實錄</h2>
@@ -1925,8 +2034,8 @@ table.budget-tbl tr.total-row td {
   </div>
 </section>
 
-<!-- ==================== SLIDE 14: 問題與改進作法 ==================== -->
-<section class="slide" data-slide="14" data-section="問題與改進" data-title="計畫執行遭遇困難與改進作法" data-theme="5">
+<!-- ==================== SLIDE 15: 問題與改進作法 ==================== -->
+<section class="slide" data-slide="15" data-section="問題與改進" data-title="計畫執行遭遇困難與改進作法" data-theme="5">
   <div class="slide-inner">
     <div class="kicker anim d1" style="color:var(--coral);">CHALLENGES &amp; SOLUTIONS · 精準診斷 ➔ 務實解方</div>
     <h2 class="slide-title title-magenta anim d1">計畫執行遭遇之問題與改進作法</h2>
@@ -1980,8 +2089,8 @@ table.budget-tbl tr.total-row td {
   </div>
 </section>
 
-<!-- ==================== SLIDE 15: 結語 ==================== -->
-<section class="slide" data-slide="15" data-section="結語" data-title="簡報結束・感謝聆聽" data-theme="0">
+<!-- ==================== SLIDE 16: 結語 ==================== -->
+<section class="slide" data-slide="16" data-section="結語" data-title="簡報結束・感謝聆聽" data-theme="0">
   <div class="slide-inner">
     <div class="closing-box">
       <div class="cover-badge anim d1" style="margin-bottom:26px;">✦ 國立內埔高級農工職業學校 · 115 學年度前導學校</div>
